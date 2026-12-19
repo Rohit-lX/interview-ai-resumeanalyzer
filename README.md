@@ -36,6 +36,7 @@ Backend
 - Zod and zod-to-json-schema for structured AI output
 - Puppeteer for PDF generation
 Project Structure
+
 resume-analyzer/
 ├── Backend/
 │   ├── src/
@@ -75,6 +76,7 @@ resume-analyzer/
 │   └── package.json
 │
 └── README.md
+
 Prerequisites
 Install the following before running the project:
 - Node.js (a current LTS release is recommended)
