@@ -99,47 +99,7 @@ REDIS_PASSWORD=your_redis_password
 GOOGLE_GENAI_API_KEY=your_google_genai_api_key
 The current Redis configuration in Backend/src/config/redis.js contains a Redis hostname and port directly in the source file. Replace those values with the endpoint and port from your own Redis Cloud database before running the backend. Do not commit credentials or private connection details.
 
-The backend also imports the cors package. If it is not installed in your local dependency tree, install it:
-npm install cors
-The backend development script uses Nodemon through npx. If Nodemon is not available, install it as a development dependency:
-npm install --save-dev nodemon
-3. Start the backend
-From the Backend directory:
-npm run dev
-The server is configured to listen on:
-http://localhost:3000
-The backend startup sequence connects to MongoDB and Redis before starting the HTTP server. Both services must be reachable and correctly configured.
-4. Configure the frontend
-Open a second terminal:
-cd Frontend
-npm install
-The current frontend API services use http://localhost:3000 as the backend base URL. Make sure the backend is running at that address.
-5. Start the frontend
-From the Frontend directory:
-npm run dev
-Open the local URL printed by Vite, usually:
-http://localhost:5173
-Application Routes
-Route	Description	Access
-/login	Login page	Public
-/register	Create an account	Public
-/	Create an interview plan and view previous reports	Authenticated
-/interview/:interviewId	View a generated interview report	Authenticated
-Backend API
-The backend API is served from http://localhost:3000.
-Authentication
-Method	Endpoint	Description	Access
-POST	/api/auth/register	Register a user	Public
-POST	/api/auth/login	Log in	Public
-GET	/api/auth/logout	Log out and invalidate the session token	Public route in current implementation
-GET	/api/auth/get-me	Get the current authenticated user	Authenticated
-Interview Reports
-Method	Endpoint	Description	Access
-POST	/api/interview/	Generate an interview report	Authenticated
-GET	/api/interview/	Get the current user's reports	Authenticated
-GET	/api/interview/report/:interviewId	Get one interview report	Authenticated
-POST	/api/interview/resume/pdf/:interviewReportId	Generate and download a tailored resume PDF	Authenticated
-The report-generation endpoint accepts multipart form data with jobDescription, selfDescription, and a resume file. The backend currently extracts text from the uploaded PDF and sends the candidate context and job description to the Gemini model.
+
 How It Works
 1. A user registers or logs in.
 2. The user provides a target job description and candidate information.
